@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Onye | EHR Media Intelligence</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  /* Tailwind CDN can't see arbitrary values used dynamically, so a couple
+     of small utility tweaks live here instead of inline classes. */
+  .skeleton { animation: pulse 1.4s ease-in-out infinite; }
+  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .4; } }
+  .drawer-enter { transform: translateX(100%); }
+  .drawer-enter-active { transform: translateX(0%); transition: transform 200ms ease-out; }
+</style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen font-sans">
+
+  <header class="border-b border-slate-200 bg-white">
+    <div class="max-w-5xl mx-auto px-4 py-4 flex items-center gap-3">
+      <div class="h-8 w-8 rounded-full bg-teal-500 flex items-center justify-center text-white font-bold" aria-hidden="true">O</div>
+      <div>
+        <h1 class="text-lg font-semibold leading-tight">Onye EHR Media Intelligence</h1>
+        <p class="text-xs text-slate-500">Search clinical documents &amp; AI summaries across all patients</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-6">
+
+    <!-- Search bar + filters -->
+    <form id="search-form" class="bg-white rounded-xl border border-slate-200 p-4 mb-6 shadow-sm" role="search" aria-label="Patient record search">
+      <label for="search-input" class="sr-only">Search patient records</label>
+      <div class="flex flex-col sm:flex-row gap-3">
+        <input
+          id="search-input"
+          type="text"
+          placeholder="Search records, e.g. &quot;elevated troponin&quot; or &quot;chest pain&quot;"
+          class="flex-1 border border-slate-300 rounded-lg px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-teal-500"
+          autocomplete="off"
+        />
+        <button
+          type="submit"
+          class="bg-teal-600 hover:bg-teal-700 text-white font-medium rounded-lg px-5 py-2.5 transition-colors"
+        >
+          Search
+        </button>
+      </div>
+
+      <div class="flex flex-wrap gap-3 mt-3">
+        <div>
+          <label for="filter-type" class="block text-xs font-medium text-slate-500 mb-1">Resource type</label>
+          <select id="filter-type" class="border border-slate-300 rounded-lg px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500">
+            <option value="">All types</option>
+            <option value="document">Document</option>
+            <option value="diagnostic">Diagnostic</option>
+            <option value="summary">AI Summary</option>
+          </select>
+        </div>
+        <div>
+          <label for="filter-date-from" class="block text-xs font-medium text-slate-500 mb-1">From date</label>
+          <input id="filter-date-from" type="date" class="border border-slate-300 rounded-lg px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
+        </div>
+        <div>
+          <label for="filter-date-to" class="block text-xs font-medium text-slate-500 mb-1">To date</label>
+          <input id="filter-date-to" type="date" class="border border-slate-300 rounded-lg px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
+        </div>
+      </div>
+    </form>
+
+    <!-- Status line -->
+    <p id="status-line" class="text-sm text-slate-500 mb-3" role="status" aria-live="polite"></p>
+
+    <!-- Results -->
+    <div id="results-container" aria-live="polite">
+      <div id="empty-state" class="text-center text-slate-400 py-16 hidden">
+        <p class="text-lg">No results yet</p>
+        <p class="text-sm mt-1">Try a search above, e.g. "chest pain" or "glucose"</p>
+      </div>
+      <ul id="results-list" class="space-y-3" role="list"></ul>
+    </div>
+
+  </main>
+
+  <!-- Patient detail drawer -->
+  <div id="drawer-backdrop" class="fixed inset-0 bg-black/30 hidden" aria-hidden="true"></div>
+  <aside
+    id="patient-drawer"
+    class="fixed top-0 right-0 h-full w-full sm:w-[420px] bg-white shadow-2xl translate-x-full transition-transform duration-200 overflow-y-auto"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="drawer-title"
+    tabindex="-1"
+  >
+    <div class="p-5 border-b border-slate-200 flex items-start justify-between gap-3">
+      <div>
+        <h2 id="drawer-title" class="text-lg font-semibold">Patient summary</h2>
+        <p id="drawer-subtitle" class="text-sm text-slate-500"></p>
+      </div>
+      <button id="drawer-close" aria-label="Close patient detail" class="text-slate-400 hover:text-slate-700 text-2xl leading-none">&times;</button>
+    </div>
+    <div id="drawer-body" class="p-5 space-y-4"></div>
+  </aside>
+
+  <script src="app.js"></script>
+</body>
+</html>
