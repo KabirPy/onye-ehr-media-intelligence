@@ -1,0 +1,15 @@
+mrn,note_type,note_date,note_text
+  000103 ,Diagnostic Result,"November 19, 2024","Patient presented to clinic reporting abdominal discomfort over the past 3 weeks. Vitals stable on exam. Troponin mildly elevated, flagged for follow-up. Plan: Discharged with follow-up scheduled."
+MRN-000105,Imaging Note,15-02-2025,Follow-up visit for lower back pain. Patient reports full resolution since last visit. No acute distress observed. Discharged with follow-up scheduled.
+mrn000105,Imaging Note,2025-03-27,Patient presented to clinic reporting abdominal discomfort over the past 2 days. Vitals stable on exam. Labs within normal limits. Plan: Discharged with follow-up scheduled.
+mrn000106,Scanned Note,"April 21, 2026","Scanned note (handwritten, transcribed): pt c/o intermittent chest pain x2 days. EKG unremarkable noted on exam.   Continue current medication, recheck in 2 weeks   "
+000106,Discharge Summary,04/29/2025,Follow-up visit for lower back pain. Patient reports full resolution since last visit. Labs within normal limits. Discharged with follow-up scheduled.
+MRN-000107,Scanned Note,"August 07, 2025","Scanned note (handwritten, transcribed): pt c/o abdominal discomfort xa few hours. Chest X-ray shows no acute findings noted on exam.   Referred to specialist for further evaluation   "
+mrn000107,Discharge Summary,2025-10-04,"Patient presented to clinic reporting fatigue and dizziness over the past several months. Vitals stable on exam. Troponin mildly elevated, flagged for follow-up. Plan: Discharged with follow-up scheduled."
+MRN000111,Progress Note,07/31/2024,"Follow-up visit for intermittent chest pain. Patient reports no significant change since last visit. Chest X-ray shows no acute findings. Continue current medication, recheck in 2 weeks."
+mrn000112,Progress Note,N/A,"Follow-up visit for joint stiffness. Patient reports full resolution since last visit. EKG unremarkable. Continue current medication, recheck in 2 weeks."
+MRN-000113,Imaging Note,05/30/2026,"Patient presented to clinic reporting persistent headache over the past 3 weeks. Vitals stable on exam. Fasting glucose elevated, possible early diabetes indicator. Plan: Continue current medication, recheck in 2 weeks."
+000113,Diagnostic Result,11/12/2024,Patient presented to clinic reporting joint stiffness over the past 1 week. Vitals stable on exam. No acute distress observed. Plan: Referred to specialist for further evaluation.
+  000114 ,Imaging Note,2025-04-01,"Scanned note (handwritten, transcribed): pt c/o shortness of breath on exertion xseveral months. Mild tenderness on palpation noted on exam.   Discharged with follow-up scheduled   "
+MRN000114,Diagnostic Result,2024-02-26,Follow-up visit for shortness of breath on exertion. Patient reports improvement since last visit. Mild tenderness on palpation. Discharged with follow-up scheduled.
+MRN000115,Lab Result,2025.11.07,"Follow-up visit for abdominal discomfort. Patient reports worsening symptoms since last visit. Chest X-ray shows no acute findings. Continue current medication, recheck in 2 weeks."
