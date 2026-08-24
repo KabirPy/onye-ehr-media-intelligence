@@ -7,7 +7,7 @@ Ingests messy, heterogeneous EHR records, cleans and normalizes them to
 search API + clinician-facing frontend so relevant records can be found
 in seconds instead of manually reviewed.
 
-> ⚠️ All data in `sample_data/` is 100% synthetic. No real patient data
+>  All data in `sample_data/` is 100% synthetic. No real patient data
 > is included anywhere in this repository.
 
 ## Architecture
